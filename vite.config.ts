@@ -9,11 +9,13 @@ const base = process.env.BASE_PATH ?? '/papylya-/';
 export default defineConfig({
   base,
   resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
+  // JSON.parse быстрее разбирается браузером, чем огромные объектные литералы
+  json: { stringify: true },
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'audio/*.mp3', 'splash/*.png'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'audio/*.mp3'],
       manifest: {
         name: 'Папуля — вечер в компании',
         short_name: 'Папуля',
@@ -32,7 +34,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,mp3,json}'],
+        globPatterns: ['**/*.{js,css,html,svg,woff2,mp3,json}', 'icons/*.png', 'apple-touch-icon.png'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: 'index.html',
         runtimeCaching: [

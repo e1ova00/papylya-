@@ -1,4 +1,3 @@
-import { AnimatePresence } from 'framer-motion';
 import { lazy, Suspense } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { useApp } from '@/store/app';
@@ -6,9 +5,9 @@ import { useThemeSync } from '@/shared/lib/theme';
 import { Skeleton, ToastHost } from '@/shared/ui';
 import { TabBar } from '@/shared/ui/TabBar';
 import { GiftScreen } from '@/features/onboarding/GiftScreen';
-import { Onboarding } from '@/features/onboarding/Onboarding';
-import { HomeScreen } from '@/features/home/HomeScreen';
 
+const HomeScreen = lazy(() => import('@/features/home/HomeScreen').then((m) => ({ default: m.HomeScreen })));
+const Onboarding = lazy(() => import('@/features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })));
 const MoviesScreen = lazy(() => import('@/features/movies/MoviesScreen'));
 const MovieDetail = lazy(() => import('@/features/movies/MovieDetail'));
 const MovieList = lazy(() => import('@/features/movies/MovieList'));
@@ -47,7 +46,6 @@ function AppRoutes() {
   return (
     <>
       <Suspense fallback={<Loading />}>
-        <AnimatePresence mode="wait" initial={false}>
           <Routes location={loc} key={loc.pathname}>
             <Route path="/" element={<HomeScreen />} />
             <Route path="/movies" element={<MoviesScreen />} />
@@ -70,7 +68,6 @@ function AppRoutes() {
             <Route path="/about" element={<AboutScreen />} />
             <Route path="*" element={<HomeScreen />} />
           </Routes>
-        </AnimatePresence>
       </Suspense>
       {!hideTabbar && <TabBar />}
     </>
@@ -87,7 +84,15 @@ export function App() {
     <div className="app-shell">
       <div className="app-column">
         <HashRouter>
-          {!giftOpened ? <GiftScreen /> : !onboardingDone || !hasProfile ? <Onboarding /> : <AppRoutes />}
+          {!giftOpened ? (
+            <GiftScreen />
+          ) : !onboardingDone || !hasProfile ? (
+            <Suspense fallback={<Loading />}>
+              <Onboarding />
+            </Suspense>
+          ) : (
+            <AppRoutes />
+          )}
         </HashRouter>
       </div>
       <ToastHost />

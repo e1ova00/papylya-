@@ -207,7 +207,7 @@ export default function AliasGame() {
           <div className="play-screen__hint">
             <ChevronsUp size={20} /> <span className="t-small c-3">свайп вверх — угадали</span>
           </div>
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="wait">
             <motion.div
               key={pos}
               className="word-card card card--lg glow-card"
@@ -217,7 +217,7 @@ export default function AliasGame() {
               onDragEnd={onDragEnd}
               initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
+              exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.1 } }}
               transition={spring}
             >
               {paused ? <span className="t-h1 c-3">Пауза</span> : <span className="word-card__word balance">{word}</span>}
