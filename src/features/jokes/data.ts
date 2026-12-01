@@ -43,9 +43,13 @@ export const LEVEL_LABELS: Record<JokeLevel, string> = {
 };
 
 /** Подходит ли анекдот под выбранный «для кого»: детский ⊂ семейный ⊂ взрослый. */
-export function levelFits(j: Joke, max: JokeLevel): boolean {
+export function levelAllowed(l: JokeLevel, max: JokeLevel): boolean {
   const order: JokeLevel[] = ['kids', 'family', 'adult'];
-  return order.indexOf(j.level) <= order.indexOf(max);
+  return order.indexOf(l) <= order.indexOf(max);
+}
+
+export function levelFits(j: Joke, max: JokeLevel): boolean {
+  return levelAllowed(j.level, max);
 }
 
 /** Анекдот дня — детерминированно по дате. */
