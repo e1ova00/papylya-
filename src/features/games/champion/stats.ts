@@ -51,7 +51,7 @@ export function computeStats(records: GameRecord[]) {
       p.skipped += s.skipped;
     }
   }
-  const playerList = [...players.values()].map(({ streak: _s, ...p }) => p).sort((a, b) => b.wins - a.wins || b.games - a.games);
+  const playerList = [...players.values()].map((p) => ({ name: p.name, games: p.games, wins: p.wins, bestStreak: p.bestStreak, explained: p.explained, skipped: p.skipped })).sort((a, b) => b.wins - a.wins || b.games - a.games);
   const teamList = [...teams.values()].sort((a, b) => b.wins - a.wins || b.points - a.points);
   return { players: playerList, teams: teamList };
 }
