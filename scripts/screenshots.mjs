@@ -76,7 +76,9 @@ try {
               localStorage.setItem('papulya-app', s);
               sessionStorage.setItem('__seeded', '1');
             }
-          } catch {}
+          } catch {
+            /* ignore */
+          }
         }, st);
         await page.goto(BASE + p.hash, { waitUntil: 'networkidle' }).catch(() => {});
         await page.waitForTimeout(900);
