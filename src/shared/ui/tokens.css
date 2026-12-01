@@ -1,0 +1,132 @@
+/* Дизайн-токены. Описание — DESIGN_SYSTEM.md */
+:root {
+  /* Отступы: сетка 8pt */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 40px;
+  --s-8: 48px;
+  --s-9: 64px;
+
+  /* Семантические отступы */
+  --gap-title-sub: var(--s-2);
+  --gap-head-content: var(--s-4);
+  --gap-card: var(--s-3);
+  --gap-section: var(--s-6);
+  --gap-inline: var(--s-2);
+  --pad-card: var(--s-4);
+  --pad-card-lg: var(--s-5);
+  --page-x: var(--s-4);
+
+  /* Типографика (7 размеров) */
+  --font: 'Onest Variable', 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --t-display: 700 32px/36px var(--font);
+  --t-h1: 700 24px/30px var(--font);
+  --t-h2: 600 20px/26px var(--font);
+  --t-body: 400 16px/24px var(--font);
+  --t-small: 500 14px/20px var(--font);
+  --t-caption: 500 12px/16px var(--font-mono);
+  --t-huge: 800 64px/64px var(--font);
+
+  /* Радиусы */
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* Размеры */
+  --tap: 44px;
+  --btn-md: 48px;
+  --btn-lg: 56px;
+  --chip-h: 40px;
+  --tabbar-h: 64px;
+  --col-max: 520px;
+
+  /* Анимации */
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Свечения разделов — общие для обеих тем, яркость регулируется --glow-strength */
+  --glow-movies: #ff8a3d;
+  --glow-jokes: #ffd36b;
+  --glow-games: #9b7bff;
+  --glow-toasts: #ff6b8b;
+  --glow-wheel: #45d6c4;
+  --glow-party-1: #ffb86b;
+  --glow-party-2: #ff6b8b;
+  --glow-party-3: #9b7bff;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* Тёмная тема — значения по умолчанию */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0b0f;
+  --surface-1: #15151b;
+  --surface-2: #1e1e26;
+  --surface-3: #2a2a34;
+  --glass: rgba(30, 30, 38, 0.62);
+  --glass-strong: rgba(22, 22, 28, 0.86);
+  --stroke: rgba(255, 255, 255, 0.08);
+  --stroke-strong: rgba(255, 255, 255, 0.16);
+  --text: #f5f3ef;
+  --text-2: rgba(245, 243, 239, 0.7);
+  --text-3: rgba(245, 243, 239, 0.52);
+  --accent: #3d5afe;
+  --accent-press: #3149d6;
+  --on-accent: #ffffff;
+  --danger: #ff5a5f;
+  --success: #3ddc97;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --glow-strength: 55%;
+  --glow-soft: 30%;
+  --shadow-card: none;
+  --shadow-float: 0 16px 48px rgba(0, 0, 0, 0.45);
+  --skeleton-a: rgba(255, 255, 255, 0.04);
+  --skeleton-b: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f1ea;
+  --surface-1: #ffffff;
+  --surface-2: #f1ece4;
+  --surface-3: #e7e0d5;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.9);
+  --stroke: rgba(23, 21, 28, 0.08);
+  --stroke-strong: rgba(23, 21, 28, 0.16);
+  --text: #17151c;
+  --text-2: rgba(23, 21, 28, 0.7);
+  --text-3: rgba(23, 21, 28, 0.58);
+  --accent: #2f4bf0;
+  --accent-press: #233bc7;
+  --on-accent: #ffffff;
+  --danger: #e5484d;
+  --success: #12a66a;
+  --overlay: rgba(23, 21, 28, 0.36);
+  --glow-strength: 34%;
+  --glow-soft: 20%;
+  --shadow-card: 0 1px 2px rgba(23, 21, 28, 0.04), 0 8px 24px rgba(23, 21, 28, 0.06);
+  --shadow-float: 0 16px 40px rgba(23, 21, 28, 0.14);
+  --skeleton-a: rgba(23, 21, 28, 0.04);
+  --skeleton-b: rgba(23, 21, 28, 0.09);
+}
+
+@media (min-width: 600px) {
+  :root {
+    --page-x: var(--s-5);
+  }
+}
