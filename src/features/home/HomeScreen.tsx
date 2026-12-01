@@ -157,7 +157,7 @@ export function HomeScreen() {
 
       <motion.header className="hero" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
         <span className="label hero__label">✦ Сегодня праздник ✦</span>
-        <h1 className="hero-title balance">Папуля, с днём рождения!</h1>
+        <h1 className="hero-title balance">Папуля, с&nbsp;днём рождения!</h1>
         <p className="hero__sub">(Папуля — Иванов Алексей Николаевич)</p>
       </motion.header>
 

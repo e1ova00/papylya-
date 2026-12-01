@@ -27,12 +27,10 @@ export default function GamesHub() {
               <GlowCard glow={g.glow} large className="game-card" onClick={() => nav(g.route)}>
                 <span className="game-card__emoji">{g.emoji}</span>
                 <span className="stack-tight">
-                  <span className="row">
-                    <span className="t-h1">{g.title}</span>
-                    {fits && <span className="badge badge--fit">подходит</span>}
-                  </span>
+                  <span className="t-h1">{g.title}</span>
                   <span className="t-small c-2">{g.subtitle}</span>
                   <span className="row row--wrap game-card__tags">
+                    {fits && <span className="badge badge--fit">✓ подходит</span>}
                     <span className="badge">
                       <Users size={12} /> {g.minPlayers}–{g.maxPlayers}
                     </span>

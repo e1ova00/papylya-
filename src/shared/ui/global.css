@@ -928,3 +928,8 @@ textarea.input {
     transition-duration: 0.01ms !important;
   }
 }
+
+.chip--glass.chip--active {
+  background: color-mix(in srgb, var(--c) 26%, var(--glass));
+  border-color: color-mix(in srgb, var(--c) 75%, transparent);
+}
