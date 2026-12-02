@@ -19,7 +19,7 @@ export const GAMES: GameMeta[] = [
     id: 'alias',
     title: 'Элиас',
     subtitle: 'Объясняй слова команде, не называя их',
-    emoji: '🗣️',
+    emoji: '🎤',
     glow: '#9B7BFF',
     route: '/games/alias',
     tags: ['friends', 'family', 'adult'],

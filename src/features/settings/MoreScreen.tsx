@@ -1,5 +1,6 @@
+import { Icon3D } from '@/shared/ui/Icon3D';
 import { motion } from 'framer-motion';
-import { ChevronRight, Download, Heart, Music, Settings, Trophy, Users } from 'lucide-react';
+import { ChevronRight, Download, Heart, Settings, Trophy, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { GlowCard, Label, Pressable, Screen, fadeUp, staggerParent } from '@/shared/ui';
 import { playSong } from '@/shared/lib/song';
@@ -16,33 +17,33 @@ export default function MoreScreen() {
     { icon: <Heart size={22} />, title: 'О приложении', sub: 'Сделано с любовью', to: '/about' },
   ];
   return (
-    <Screen title="Ещё" subtitle="Тосты, колесо и настройки" glow="toasts">
+    <Screen title="Ещё" subtitle="Тосты, колесо и настройки">
       <div className="grid-2">
-        <GlowCard glow="toasts" large className="more-tile" onClick={() => nav('/toasts')}>
-          <span className="more-tile__emoji">🥂</span>
+        <GlowCard glow="toasts" large className="more-tile glow-tile" style={{ '--glow': '#ff8f7a' } as Style} onClick={() => nav('/toasts')}>
+          <Icon3D e="🥂" size={72} />
           <span className="t-h2">Тосты</span>
           <Label>Очень смешные</Label>
         </GlowCard>
-        <GlowCard glow="wheel" large className="more-tile" onClick={() => nav('/wheel')}>
-          <span className="more-tile__emoji">🎡</span>
+        <GlowCard glow="wheel" large className="more-tile glow-tile" style={{ '--glow': '#7fc8f0' } as Style} onClick={() => nav('/wheel')}>
+          <Icon3D e="🎡" size={72} />
           <span className="t-h2">Колесо</span>
           <Label>Чем займёмся?</Label>
         </GlowCard>
       </div>
-      <GlowCard
-        glow="party"
-        className="promo-card promo-card--row mt-3"
+      <Pressable
+        className="promo-tile mt-3"
+        style={{ '--glow': 'var(--hero-b)' } as Style}
         onClick={() => {
           playSong();
           celebrate(4000);
         }}
       >
-        <Music size={28} />
         <span className="stack-tight">
-          <span className="t-h2">Спеть ещё раз</span>
-          <span className="t-small c-2">Песня и конфетти для Папули</span>
+          <span className="promo-tile__title">Спеть ещё раз</span>
+          <span className="promo-tile__sub">Песня и конфетти для Папули</span>
         </span>
-      </GlowCard>
+        <Icon3D e="🎂" size={80} />
+      </Pressable>
       <motion.div className="card list-card section" variants={staggerParent} initial="hidden" animate="show">
         {rows.map((r) => (
           <motion.div key={r.to} variants={fadeUp}>

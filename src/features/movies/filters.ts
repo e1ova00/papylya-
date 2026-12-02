@@ -69,3 +69,7 @@ export const useMovieFilters = create<FiltersState>()((set) => ({
   removeTag: (t) => set((s) => ({ q: { ...s.q, tags: s.q.tags.filter((x) => x !== t) }, touched: true })),
   reset: () => set({ q: emptyQuery(), moods: [], text: '', touched: false }),
 }));
+
+export function activeFilterCount(q: VibeQuery): number {
+  return Object.keys(q.scales).length + (q.audience ? 1 : 0) + q.tags.length + (q.maxMin ? 1 : 0) + q.eras.length + q.origins.length;
+}

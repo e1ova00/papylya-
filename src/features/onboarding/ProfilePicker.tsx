@@ -1,3 +1,4 @@
+import { Icon3D } from '@/shared/ui/Icon3D';
 import { Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useApp } from '@/store/app';
@@ -12,7 +13,7 @@ export function ProfilePicker({ onPick, onAdd }: { onPick: (id: string) => void;
         <motion.div key={p.id} variants={fadeUp}>
           <Pressable className={`profile-tile ${p.id === current ? 'profile-tile--active' : ''}`} onClick={() => onPick(p.id)}>
             <span className="avatar avatar--lg" style={{ '--c': p.color } as Style}>
-              {p.emoji}
+              <Icon3D e={p.emoji} size={64} />
             </span>
             <span className="t-small ellipsis">{p.name}</span>
           </Pressable>

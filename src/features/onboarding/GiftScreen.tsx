@@ -52,7 +52,7 @@ export function GiftScreen() {
             <GiftBox />
             <div className="gift-screen__texts">
               <span className="label">Для самого лучшего папы</span>
-              <h1 className="t-display balance">Нажми, чтобы открыть подарок 🎁</h1>
+              <h1 className="t-display balance">Нажми, чтобы открыть подарок</h1>
               <p className="t-body c-2">Сделай погромче — будет сюрприз</p>
             </div>
           </motion.button>
@@ -68,7 +68,6 @@ export function GiftScreen() {
             <h1 className="hero-title balance">
               Папуля, <br />с&nbsp;днём рождения!
             </h1>
-            <p className="t-body c-2">(Папуля — Иванов Алексей Николаевич)</p>
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: canContinue ? 1 : 0, y: canContinue ? 0 : 12 }} className="gift-screen__cta">
               <Button size="lg" block disabled={!canContinue} onClick={() => setGiftOpened()}>
                 Открыть приложение

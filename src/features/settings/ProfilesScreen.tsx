@@ -1,3 +1,4 @@
+import { Icon3D } from '@/shared/ui/Icon3D';
 import { Pencil, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -24,7 +25,7 @@ export default function ProfilesScreen() {
           <div key={p.id} className={`card profile-row ${p.id === current ? 'profile-row--current' : ''}`} style={{ '--c': p.color } as Style}>
             <Pressable className="profile-row__main" onClick={() => select(p.id)}>
               <span className="avatar" style={{ '--c': p.color } as Style}>
-                {p.emoji}
+                <Icon3D e={p.emoji} size={32} />
               </span>
               <span className="stack-tight">
                 <span className="t-body">{p.name}</span>

@@ -9,7 +9,7 @@
   height: 360px;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(90% 70% at 50% -10%, color-mix(in srgb, var(--glow) var(--glow-strength), transparent), transparent 70%);
+  background: radial-gradient(90% 70% at 50% -10%, color-mix(in srgb, var(--glow) var(--glow-soft), transparent), transparent 70%);
 }
 
 .screen > *:not(.screen-glow) {
@@ -156,8 +156,8 @@
   flex: 0 0 auto;
   border-radius: 50%;
   font-size: 22px;
-  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 70%, #fff 0%), color-mix(in srgb, var(--c) 45%, var(--surface-2)));
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 40%, transparent);
+  background: radial-gradient(90% 90% at 50% 0%, color-mix(in srgb, var(--c) 45%, var(--surface-2)), var(--surface-2) 75%);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent);
 }
 
 .avatar--lg {
@@ -243,8 +243,8 @@
 .color-dot {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
 }
 
@@ -1485,4 +1485,531 @@
   display: flex;
   flex-direction: column;
   gap: var(--s-1);
+}
+
+/* =========================================================
+   Главная в стиле концепта Алисы
+   ========================================================= */
+.screen--home {
+  padding-top: 0;
+}
+
+.home-hero {
+  position: relative;
+  margin: 0 calc(-1 * var(--page-x) - var(--safe-right)) 0 calc(-1 * var(--page-x) - var(--safe-left));
+  padding: calc(var(--safe-top) + var(--s-5)) calc(var(--page-x) + var(--safe-right)) var(--s-5) calc(var(--page-x) + var(--safe-left));
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+  background:
+    radial-gradient(90% 120% at 100% 0%, var(--hero-b), transparent 60%),
+    linear-gradient(180deg, var(--hero-a), color-mix(in srgb, var(--hero-a) 82%, #2a1680));
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.home-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto -20% -60% -20%;
+  height: 120%;
+  z-index: -1;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 140, 200, 0.35), transparent 70%);
+}
+
+.home-hero__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.home-hero__title {
+  font: 600 30px/36px var(--font);
+  letter-spacing: -0.03em;
+}
+
+.home-hero__avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.home-hero__avatar .icon3d {
+  filter: none;
+}
+
+.home-hero__chips {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: var(--s-2);
+  margin-top: var(--s-5);
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: 500 14px/20px var(--font);
+  white-space: nowrap;
+}
+
+.home-body {
+  padding-top: var(--s-5);
+}
+
+.see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  font: var(--t-small);
+  color: var(--text-3);
+}
+
+/* Карточки-сценарии (лента как «Доброе утро / Уютный вечер») */
+.scene-card {
+  --glow: var(--glow-movies);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 156px;
+  height: 196px;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  text-align: left;
+  color: #fff;
+  background:
+    radial-gradient(110% 80% at 70% 30%, color-mix(in srgb, var(--glow) 70%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--glow) 38%, #141416), #101012);
+}
+
+.scene-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.55));
+}
+
+.scene-card__play {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.scene-card__obj {
+  position: absolute;
+  right: 8px;
+  top: 30px;
+  z-index: -1;
+}
+
+.scene-card__texts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.scene-card__title {
+  font: 600 17px/22px var(--font);
+  letter-spacing: -0.01em;
+}
+
+.scene-card__sub {
+  font: 500 13px/18px var(--font);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Карточки как «устройства» умного дома */
+.device-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 176px;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  text-align: left;
+  box-shadow: var(--shadow-card);
+}
+
+.device-card__btn {
+  position: absolute;
+  top: var(--s-4);
+  right: var(--s-4);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.device-card__texts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.device-card__title {
+  font: 600 17px/22px var(--font);
+  letter-spacing: -0.01em;
+}
+
+.device-card__sub {
+  font: var(--t-caption);
+  color: var(--text-3);
+}
+
+/* Промо-плитка с 3D-объектом и цветным светом */
+.promo-tile {
+  --glow: var(--glow-toasts);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  width: 100%;
+  min-height: 120px;
+  padding: var(--s-5);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  text-align: left;
+  background: var(--surface-1);
+}
+
+.promo-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(80% 120% at 100% 50%, color-mix(in srgb, var(--glow) 55%, transparent), transparent 70%);
+}
+
+.promo-tile__title {
+  font: 600 20px/26px var(--font);
+  letter-spacing: -0.02em;
+}
+
+.promo-tile__sub {
+  font: var(--t-small);
+  color: var(--text-2);
+}
+
+:root[data-theme='light'] .device-card,
+:root[data-theme='light'] .promo-tile {
+  background: #fff;
+}
+
+.context-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 196px;
+  padding: var(--s-5) var(--s-3) var(--s-4);
+  text-align: center;
+}
+
+.context-tile__texts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.context-tile__title {
+  font: 600 17px/22px var(--font);
+}
+
+.context-tile__sub {
+  font: var(--t-caption);
+  color: var(--text-2);
+}
+
+.tile-check {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+}
+
+/* =========================================================
+   Фильмы: плитки настроения и панель действий
+   ========================================================= */
+.quick-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin-top: var(--s-5);
+}
+
+.quick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  font: 500 12px/16px var(--font);
+  color: var(--text-2);
+}
+
+.quick-btn__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 20px;
+  background: var(--surface-1);
+  color: var(--text);
+}
+
+:root[data-theme='light'] .quick-btn__icon {
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.mood-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.mood-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 124px;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  text-align: left;
+}
+
+.mood-tile__label {
+  font: 600 15px/20px var(--font);
+  letter-spacing: -0.01em;
+}
+
+.glow-tile:not(.glow-tile--off) .mood-tile__label {
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme='light'] .glow-tile:not(.glow-tile--off) .mood-tile__label,
+:root[data-theme='light'] .glow-tile:not(.glow-tile--off) .context-tile__title {
+  color: var(--text);
+  text-shadow: none;
+}
+
+.pill-scroll .chip {
+  flex: 0 0 auto;
+}
+
+.fine-toggle__sub {
+  display: block;
+  margin-top: 2px;
+}
+
+.fine-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding-top: var(--s-3);
+}
+
+.fine-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.screen--with-bar {
+  padding-bottom: calc(var(--safe-bottom) + var(--tabbar-h) + 120px);
+}
+
+/* Плавающая панель над таб-баром, как у Drinkit */
+.action-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--safe-bottom) + var(--tabbar-h) + var(--s-5));
+  width: calc(min(100vw, var(--col-max)) - 2 * var(--s-4));
+  display: flex;
+  gap: var(--s-2);
+  padding: var(--s-2);
+  border-radius: var(--r-pill);
+  z-index: 45;
+  box-shadow: var(--shadow-float);
+}
+
+.action-bar__side {
+  min-height: var(--btn-lg);
+  padding: 0 var(--s-5);
+}
+
+.action-bar__side:disabled {
+  opacity: 1;
+  color: var(--text-3);
+}
+
+/* Карточка фильма: шапка как у Drinkit */
+.detail__top {
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.detail__title {
+  flex: 1 1 auto;
+  text-align: center;
+  font: 600 22px/28px var(--font);
+  letter-spacing: -0.02em;
+  padding-top: 10px;
+  color: #fff;
+}
+
+:root[data-theme='light'] .detail__title {
+  color: var(--text);
+}
+
+.detail__stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: var(--s-5);
+  margin-top: var(--s-3);
+  padding: 0 var(--page-x);
+}
+
+.detail__stats span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 500 12px/16px var(--font);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.detail__stats b {
+  font: 600 17px/22px var(--font);
+  color: #fff;
+}
+
+:root[data-theme='light'] .detail__stats span {
+  color: var(--text-3);
+}
+
+:root[data-theme='light'] .detail__stats b {
+  color: var(--text);
+}
+
+.float-panel__info {
+  display: grid;
+  place-items: center;
+  min-height: var(--btn-lg);
+  padding: 0 var(--s-5);
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
+  font: 500 16px/20px var(--font);
+  white-space: nowrap;
+}
+
+.aud-tile {
+  border: 0;
+  border-radius: var(--r-md);
+  width: 116px;
+}
+
+.device-card--tall {
+  min-height: 228px;
+  width: 100%;
+}
+
+.device-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--s-1);
+  font: var(--t-caption);
+  color: var(--text-3);
+}
+
+.device-card .device-card__sub {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dot-ok {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+}
+
+.topic-tile {
+  border: 0;
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1.5px transparent;
+}
+
+.topic-tile--on {
+  background:
+    radial-gradient(120% 90% at 50% -10%, color-mix(in srgb, var(--c) 55%, transparent), transparent 70%),
+    var(--surface-1);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 80%, transparent);
+}
+
+.topic-tile--static {
+  background:
+    radial-gradient(120% 90% at 50% -10%, color-mix(in srgb, var(--c) 35%, transparent), transparent 70%),
+    var(--surface-1);
+}
+
+:root[data-theme='light'] .topic-tile {
+  background-color: #fff;
+}
+
+.more-tile {
+  justify-content: space-between;
+  min-height: 196px;
+}
+
+.profile-editor .row--wrap {
+  gap: 6px;
 }

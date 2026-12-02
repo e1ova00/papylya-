@@ -49,13 +49,13 @@ export default function ToastsScreen() {
   const v = VOICES.find((x) => x.id === voice)!;
 
   return (
-    <Screen back="/more" title="Генератор тостов" subtitle={`Очень смешные тосты из ${total} фрагментов — каждый раз новый`} glow="toasts">
+    <Screen back="/more" title="Генератор тостов" subtitle={`Очень смешные тосты из ${total} фрагментов — каждый раз новый`} >
       <section className="section section--first">
         <SectionHeader title="Повод" />
         <div className="row row--wrap">
           {OCCASIONS.map((o) => (
             <Chip key={o.id} active={occasion === o.id} color="var(--glow-toasts)" onClick={() => setOccasion(o.id)}>
-              {o.emoji} {o.title}
+              {o.title}
             </Chip>
           ))}
         </div>
@@ -115,7 +115,7 @@ export default function ToastsScreen() {
         <div className="grid-2">
           {STYLES.map((s) => (
             <Chip key={s.id} active={style === s.id} color="var(--glow-toasts)" className="style-chip" onClick={() => setStyle(s.id)}>
-              {s.emoji} {s.label}
+              {s.label}
             </Chip>
           ))}
         </div>

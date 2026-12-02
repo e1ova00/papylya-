@@ -40,27 +40,29 @@ try {
   await step('онбординг', async () => {
     await page.getByRole('button', { name: 'Это я' }).click();
     await page.getByText('Друзья', { exact: true }).click();
+    await page.waitForTimeout(300);
     await page.waitForTimeout(400);
   });
   await step('главная: надписи', async () => {
     const t = await text();
     if (!t.includes('Папуля, с днём рождения!')) throw new Error('нет «Папуля, с днём рождения!»');
-    if (!t.includes('(Папуля — Иванов Алексей Николаевич)')) throw new Error('нет подписи с ФИО');
+    if (t.includes('Иванов Алексей Николаевич')) throw new Error('ФИО не должно быть на главной');
     if (!t.includes('Анекдот дня')) throw new Error('нет анекдота дня');
   });
   await step('фильмы: текстовый запрос', async () => {
     await page.goto(BASE + '#/movies');
     await page.getByRole('textbox', { name: /Опиши/ }).fill('хочу, чтобы мой ребёнок офигел');
     await page.keyboard.press('Enter');
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(600);
     const t = await text();
+    if (!t.includes('Подборка')) throw new Error('не открылась подборка');
     if (!t.includes('С детьми')) throw new Error('не распознал «с детьми»');
     if (!/Зрелищно ↑/.test(t)) throw new Error('не распознал зрелищность');
   });
   await step('фильмы: карточка и «смотрели»', async () => {
     await page.locator('.movie-card').first().click();
     await page.waitForTimeout(500);
-    await page.getByRole('button', { name: /Отметить «смотрели»/ }).click();
+    await page.getByRole('button', { name: /^Смотрели$/ }).click();
     await page.waitForTimeout(200);
     if (!(await text()).includes('Уже смотрели')) throw new Error('не отметилось');
   });

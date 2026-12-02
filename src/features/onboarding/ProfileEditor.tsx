@@ -1,3 +1,4 @@
+import { Icon3D } from '@/shared/ui/Icon3D';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { useState } from 'react';
@@ -30,7 +31,7 @@ export function ProfileEditor({
     <div className="profile-editor">
       <div className="profile-editor__preview">
         <motion.div key={emoji + color} className="avatar avatar--xl" style={{ '--c': color } as Style} initial={{ scale: 0.85 }} animate={{ scale: 1 }}>
-          {emoji}
+          <Icon3D e={emoji} size={80} />
         </motion.div>
       </div>
       <label className="field">
@@ -42,7 +43,7 @@ export function ProfileEditor({
         <div className="emoji-grid">
           {AVATARS.map((a) => (
             <Pressable key={a} className={`emoji-cell ${a === emoji ? 'emoji-cell--active' : ''}`} onClick={() => setEmoji(a)} aria-label={`Аватар ${a}`}>
-              {a}
+              <Icon3D e={a} size={32} />
             </Pressable>
           ))}
         </div>

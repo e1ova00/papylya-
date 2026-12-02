@@ -22,20 +22,19 @@
   --page-x: var(--s-4);
 
   /* Типографика (7 размеров) */
-  --font: 'Onest Variable', 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --t-display: 700 32px/36px var(--font);
-  --t-h1: 700 24px/30px var(--font);
-  --t-h2: 600 20px/26px var(--font);
+  --font: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --t-display: 600 34px/40px var(--font);
+  --t-h1: 600 24px/30px var(--font);
+  --t-h2: 600 18px/24px var(--font);
   --t-body: 400 16px/24px var(--font);
   --t-small: 500 14px/20px var(--font);
-  --t-caption: 500 12px/16px var(--font-mono);
-  --t-huge: 800 64px/64px var(--font);
+  --t-caption: 500 13px/18px var(--font);
+  --t-huge: 600 64px/64px var(--font);
 
   /* Радиусы */
   --r-sm: 12px;
   --r-md: 16px;
-  --r-lg: 24px;
+  --r-lg: 28px;
   --r-xl: 32px;
   --r-pill: 999px;
 
@@ -54,11 +53,11 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Свечения разделов — общие для обеих тем, яркость регулируется --glow-strength */
-  --glow-movies: #ff8a3d;
-  --glow-jokes: #ffd36b;
-  --glow-games: #9b7bff;
-  --glow-toasts: #ff6b8b;
-  --glow-wheel: #45d6c4;
+  --glow-movies: #ff8b4a;
+  --glow-jokes: #ffe2b8;
+  --glow-games: #8a8cf0;
+  --glow-toasts: #ff8476;
+  --glow-wheel: #5cc9d6;
   --glow-party-1: #ffb86b;
   --glow-party-2: #ff6b8b;
   --glow-party-3: #9b7bff;
@@ -73,29 +72,31 @@
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0b0b0f;
-  --surface-1: #15151b;
-  --surface-2: #1e1e26;
-  --surface-3: #2a2a34;
-  --glass: rgba(30, 30, 38, 0.62);
-  --glass-strong: rgba(22, 22, 28, 0.86);
-  --stroke: rgba(255, 255, 255, 0.08);
-  --stroke-strong: rgba(255, 255, 255, 0.16);
-  --text: #f5f3ef;
-  --text-2: rgba(245, 243, 239, 0.7);
-  --text-3: rgba(245, 243, 239, 0.52);
-  --accent: #3d5afe;
-  --accent-press: #3149d6;
+  --bg: #000000;
+  --surface-1: #141416;
+  --surface-2: #1e1e21;
+  --surface-3: #2c2c30;
+  --glass: rgba(28, 28, 31, 0.72);
+  --glass-strong: rgba(20, 20, 22, 0.92);
+  --stroke: rgba(255, 255, 255, 0.06);
+  --stroke-strong: rgba(255, 255, 255, 0.14);
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.66);
+  --text-3: rgba(255, 255, 255, 0.46);
+  --accent: #3a4cf2;
+  --accent-press: #2e3ed0;
   --on-accent: #ffffff;
   --danger: #ff5a5f;
-  --success: #3ddc97;
+  --success: #34c77b;
   --overlay: rgba(0, 0, 0, 0.6);
-  --glow-strength: 55%;
-  --glow-soft: 30%;
+  --glow-strength: 92%;
+  --glow-soft: 34%;
   --shadow-card: none;
-  --shadow-float: 0 16px 48px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 20px 50px rgba(0, 0, 0, 0.6);
   --skeleton-a: rgba(255, 255, 255, 0.04);
-  --skeleton-b: rgba(255, 255, 255, 0.1);
+  --skeleton-b: rgba(255, 255, 255, 0.09);
+  --hero-a: #6b4dff;
+  --hero-b: #8f5cff;
 }
 
 :root[data-theme='light'] {
@@ -117,8 +118,10 @@
   --danger: #e5484d;
   --success: #12a66a;
   --overlay: rgba(23, 21, 28, 0.36);
-  --glow-strength: 34%;
-  --glow-soft: 20%;
+  --glow-strength: 55%;
+  --glow-soft: 22%;
+  --hero-a: #6b4dff;
+  --hero-b: #8f5cff;
   --shadow-card: 0 1px 2px rgba(23, 21, 28, 0.04), 0 8px 24px rgba(23, 21, 28, 0.06);
   --shadow-float: 0 16px 40px rgba(23, 21, 28, 0.14);
   --skeleton-a: rgba(23, 21, 28, 0.04);

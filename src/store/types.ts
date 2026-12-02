@@ -35,13 +35,13 @@ export interface Settings {
 }
 
 export const CONTEXTS: Array<{ id: ContextMode; label: string; with: string; emoji: string }> = [
-  { id: 'family', label: 'Семья', with: 'С семьёй', emoji: '👨‍👩‍👧' },
+  { id: 'family', label: 'Семья', with: 'С семьёй', emoji: '🏡' },
   { id: 'friends', label: 'Друзья', with: 'С друзьями', emoji: '🍻' },
   { id: 'partner', label: 'Партнёр', with: 'С партнёром', emoji: '💞' },
   { id: 'solo', label: 'Один', with: 'Один', emoji: '🛋️' },
 ];
 
-export const AVATARS = ['🎩', '🦁', '🐻', '🦊', '🐼', '🐯', '🦉', '🐸', '🐙', '🦄', '🐝', '🐺', '👑', '🎸', '⚽', '🎣', '🚀', '🌻', '🍉', '☕'];
+export const AVATARS = ['🎩', '🦁', '🐻', '🦊', '🐼', '🦉', '🐸', '🐙', '🦄', '🐝', '🐺', '🐶', '🐱', '🦫', '👑', '🎸', '⚽', '🎣', '🚀', '🌻', '🍉', '☕'];
 export const PROFILE_COLORS = ['#FF8A3D', '#FFD36B', '#9B7BFF', '#FF6B8B', '#45D6C4', '#3D5AFE', '#3DDC97', '#F472B6'];
 
 export function emptyProfileData(): ProfileData {

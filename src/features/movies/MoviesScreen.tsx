@@ -1,22 +1,28 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Check, ChevronDown, Heart, RotateCcw, Search, Shuffle, SlidersHorizontal, Users, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Heart, Search, Shuffle, Users } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAdultAllowed, useApp, useProfileData } from '@/store/app';
-import { Button, Chip, EmptyState, GlowCard, IconButton, Label, Screen, SectionHeader, Segmented, Slider, fadeUp, staggerParent } from '@/shared/ui';
+import { Button, Chip, IconButton, Pressable, Screen, SectionHeader, Segmented, Slider, fadeUp, staggerParent } from '@/shared/ui';
+import { Icon3D } from '@/shared/ui/Icon3D';
+import { pick } from '@/shared/lib/random';
+import { normalize } from '@/shared/lib/text';
 import { contextMovieQuery } from '@/features/home/recommendations';
 import { MOVIES } from './data';
 import { MOODS, isEmptyQuery, rankMovies } from './ranking';
 import { parseVibe } from './vibeParser';
-import { useMovieFilters } from './filters';
-import { AUDIENCES, ERAS, ORIGINS, SCALES, type AudienceKey, type ScaleKey } from './types';
-import { MOVIE_TAGS } from './tags';
+import { useMovieFilters, activeFilterCount } from './filters';
+import { AUDIENCES, ERAS, ORIGINS, SCALES, type AudienceKey } from './types';
 import { MovieCardSmall } from './MovieCardSmall';
-import { pick } from '@/shared/lib/random';
-import { normalize } from '@/shared/lib/text';
 
 const CONTEXT_AUDIENCE: Record<string, AudienceKey> = { family: 'family', friends: 'friends', partner: 'partner', solo: 'solo' };
-const EXAMPLES = ['хочу, чтобы ребёнок офигел', 'посмеяться с друзьями под пиццу', 'поплакать вдвоём', 'советское доброе на новый год', 'взрыв мозга, но не страшно', 'что-нибудь короткое перед сном'];
+const EXAMPLES = ['хочу, чтобы ребёнок офигел', 'посмеяться с друзьями', 'поплакать вдвоём', 'советское на Новый год', 'взрыв мозга, но не страшно'];
+
+/** Цвет света у каждой плитки настроения — как у ламп в референсе. */
+export const MOOD_GLOW: Record<string, string> = {
+  laugh: '#ffd27a', cry: '#9fb6ff', goose: '#ffb36b', kidwow: '#ff9ad5', light: '#d9f2e4', plaid: '#ffe3c2', romance: '#ff8fa3',
+  scary: '#a6a6c8', brain: '#b9a3ff', wow: '#ff8a5c', drive: '#ff6b5c', inspire: '#ffe08a', nostalgia: '#c9a77d', newyear: '#8fe0b0',
+};
 
 export default function MoviesScreen() {
   const nav = useNavigate();
@@ -24,8 +30,7 @@ export default function MoviesScreen() {
   const data = useProfileData();
   const adult = useAdultAllowed();
   const f = useMovieFilters();
-  const [fine, setFine] = useState(false);
-  const [limit, setLimit] = useState(18);
+  const [more, setMore] = useState(false);
   const [placeholder, setPlaceholder] = useState(0);
 
   useEffect(() => {
@@ -33,7 +38,6 @@ export default function MoviesScreen() {
     return () => clearInterval(t);
   }, []);
 
-  // Если пользователь ещё ничего не трогал — «с кем смотрим» берём из контекста
   useEffect(() => {
     if (!f.touched && !f.q.audience) f.setAudience(CONTEXT_AUDIENCE[context]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -45,43 +49,25 @@ export default function MoviesScreen() {
     return MOVIES.filter((m) => normalize(m.title).includes(t) || (m.orig && normalize(m.orig).includes(t))).slice(0, 6);
   }, [f.text]);
 
-  const ranked = useMemo(() => {
-    const q = isEmptyQuery(f.q) ? contextMovieQuery(context) : f.q;
-    return rankMovies(MOVIES, q, { watched: data.watched, favorites: data.favMovies, excludeAdult: !adult });
-  }, [f.q, context, data.watched, data.favMovies, adult]);
-
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
     if (!f.text.trim()) return;
     const r = parseVibe(f.text);
     if (!isEmptyQuery(r.query)) f.merge(r.query);
     (document.activeElement as HTMLElement | null)?.blur();
-    setLimit(18);
-    setTimeout(() => document.getElementById('results')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    nav('/movies/results');
   };
 
   const surprise = () => {
-    const pool = ranked.slice(0, 30);
-    const m = pick(pool).movie;
-    nav(`/movies/m/${m.id}`);
+    const q = isEmptyQuery(f.q) ? contextMovieQuery(context) : f.q;
+    const pool = rankMovies(MOVIES, q, { watched: data.watched, excludeAdult: !adult }).slice(0, 30);
+    nav(`/movies/m/${pick(pool).movie.id}`);
   };
 
-  const chips: Array<{ key: string; label: string; remove: () => void }> = [];
-  for (const [k, v] of Object.entries(f.q.scales) as Array<[ScaleKey, number]>) {
-    const s = SCALES.find((x) => x.key === k)!;
-    chips.push({ key: 's-' + k, label: `${s.emoji} ${s.label} ${v >= 3 ? '↑' : '↓'}`, remove: () => f.setScale(k, null) });
-  }
-  if (f.q.audience) {
-    const a = AUDIENCES.find((x) => x.key === f.q.audience)!;
-    chips.push({ key: 'a', label: `${a.emoji} ${a.label}`, remove: () => f.setAudience(null) });
-  }
-  for (const t of f.q.tags) chips.push({ key: 't-' + t, label: `#${MOVIE_TAGS[t] ?? t}`, remove: () => f.removeTag(t) });
-  if (f.q.maxMin) chips.push({ key: 'm', label: `⏱ до ${f.q.maxMin === 90 ? '1,5 ч' : '2 ч'}`, remove: () => f.setMaxMin(null) });
-  for (const e of f.q.eras) chips.push({ key: 'e-' + e, label: ERAS.find((x) => x.id === e)!.label, remove: () => f.toggleEra(e) });
-  for (const o of f.q.origins) chips.push({ key: 'o-' + o, label: ORIGINS.find((x) => x.id === o)!.label, remove: () => f.toggleOrigin(o) });
+  const count = activeFilterCount(f.q);
 
   return (
-    <Screen title="Фильмы" subtitle="Подберём кино под настроение, а не под жанр" glow="movies">
+    <Screen title="Фильмы" subtitle="Выбери настроение — подберём кино" className="screen--with-bar">
       <form className="search" onSubmit={submit} role="search">
         <Search size={20} className="search__icon" />
         <input
@@ -90,19 +76,15 @@ export default function MoviesScreen() {
           onChange={(e) => f.setText(e.target.value)}
           placeholder={`«${EXAMPLES[placeholder]}»`}
           enterKeyHint="search"
-          aria-label="Опиши, что хочешь посмотреть"
+          aria-label="Опиши словами, что хочешь посмотреть"
         />
-        <span className="search__action">
-          {f.text ? (
-            <IconButton label="Подобрать" icon={<ArrowRight size={20} />} type="submit" className="icon-btn--accent" />
-          ) : null}
-        </span>
+        <span className="search__action">{f.text ? <IconButton label="Подобрать по описанию" icon={<ArrowRight size={20} />} type="submit" className="icon-btn--accent" /> : null}</span>
       </form>
 
       <AnimatePresence>
         {titleHits.length > 0 && (
           <motion.div className="title-hits" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
-            <Label>Нашлось по названию</Label>
+            <span className="label">Нашлось по названию</span>
             <div className="hscroll mt-2">
               {titleHits.map((m) => (
                 <MovieCardSmall key={m.id} movie={m} />
@@ -112,54 +94,68 @@ export default function MoviesScreen() {
         )}
       </AnimatePresence>
 
-      <div className="quick-actions">
-        <GlowCard glow="movies" className="quick-action" onClick={surprise}>
-          <Shuffle size={22} />
-          <span className="t-small">Удиви меня</span>
-        </GlowCard>
-        <GlowCard glow="toasts" className="quick-action" onClick={() => nav('/movies/together')}>
-          <Users size={22} />
-          <span className="t-small">Выбрать вместе</span>
-        </GlowCard>
-        <GlowCard glow="#FF5A5F" className="quick-action" onClick={() => nav('/movies/list/favorites')}>
-          <Heart size={22} />
-          <span className="t-small">Избранное{data.favMovies.length ? ` · ${data.favMovies.length}` : ''}</span>
-        </GlowCard>
-        <GlowCard glow="#3DDC97" className="quick-action" onClick={() => nav('/movies/list/watched')}>
-          <Check size={22} />
-          <span className="t-small">Смотрели{data.watched.length ? ` · ${data.watched.length}` : ''}</span>
-        </GlowCard>
+      <div className="quick-row">
+        <Pressable className="quick-btn" onClick={surprise}>
+          <span className="quick-btn__icon">
+            <Shuffle size={20} />
+          </span>
+          Удиви меня
+        </Pressable>
+        <Pressable className="quick-btn" onClick={() => nav('/movies/together')}>
+          <span className="quick-btn__icon">
+            <Users size={20} />
+          </span>
+          Вместе
+        </Pressable>
+        <Pressable className="quick-btn" onClick={() => nav('/movies/list/favorites')}>
+          <span className="quick-btn__icon">
+            <Heart size={20} />
+          </span>
+          Избранное
+        </Pressable>
+        <Pressable className="quick-btn" onClick={() => nav('/movies/list/watched')}>
+          <span className="quick-btn__icon">
+            <Check size={20} />
+          </span>
+          Смотрели
+        </Pressable>
       </div>
 
       <section className="section">
-        <SectionHeader title="Какое настроение?" subtitle="Можно выбрать несколько" />
-        <motion.div className="mood-grid" variants={staggerParent} initial="hidden" animate="show">
-          {MOODS.map((m) => (
-            <motion.div key={m.id} variants={fadeUp}>
-              <Chip active={f.moods.includes(m.id)} color="var(--glow-movies)" className="mood-chip" onClick={() => f.toggleMood(m.id)}>
-                <span className="mood-chip__emoji" aria-hidden>
-                  {m.emoji}
-                </span>
-                {m.label}
-              </Chip>
-            </motion.div>
-          ))}
+        <SectionHeader title="Настроение" subtitle="Можно выбрать несколько" />
+        <motion.div className="mood-tiles" variants={staggerParent} initial="hidden" animate="show">
+          {MOODS.map((m) => {
+            const on = f.moods.includes(m.id);
+            return (
+              <motion.div key={m.id} variants={fadeUp}>
+                <Pressable className={`glow-tile mood-tile ${on ? '' : 'glow-tile--off'}`} style={{ '--glow': MOOD_GLOW[m.id] } as Style} onClick={() => f.toggleMood(m.id)} aria-pressed={on}>
+                  {on && (
+                    <span className="tile-check">
+                      <Check size={14} />
+                    </span>
+                  )}
+                  <Icon3D e={m.emoji} size={52} />
+                  <span className="mood-tile__label">{m.label}</span>
+                </Pressable>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </section>
 
       <section className="section">
-        <SectionHeader title="С кем смотрим?" />
-        <div className="row row--wrap">
+        <SectionHeader title="С кем смотрим" />
+        <div className="hscroll pill-scroll">
           {AUDIENCES.map((a) => (
-            <Chip key={a.key} active={f.q.audience === a.key} color="var(--glow-movies)" onClick={() => f.setAudience(f.q.audience === a.key ? null : a.key)}>
-              {a.emoji} {a.label}
+            <Chip key={a.key} active={f.q.audience === a.key} color="#ffffff" onClick={() => f.setAudience(f.q.audience === a.key ? null : a.key)}>
+              {a.label}
             </Chip>
           ))}
         </div>
       </section>
 
       <section className="section">
-        <SectionHeader title="Сколько есть времени?" />
+        <SectionHeader title="Сколько есть времени" />
         <Segmented
           id="duration"
           value={f.q.maxMin ?? 0}
@@ -173,92 +169,62 @@ export default function MoviesScreen() {
       </section>
 
       <section className="section">
-        <SectionHeader title="Эпоха и происхождение" />
-        <div className="row row--wrap">
-          {ERAS.map((e) => (
-            <Chip key={e.id} active={f.q.eras.includes(e.id)} color="var(--glow-movies)" onClick={() => f.toggleEra(e.id)}>
-              {e.label}
-            </Chip>
-          ))}
-        </div>
-        <div className="row row--wrap mt-3">
-          {ORIGINS.map((o) => (
-            <Chip key={o.id} active={f.q.origins.includes(o.id)} color="var(--glow-movies)" onClick={() => f.toggleOrigin(o.id)}>
-              {o.label}
-            </Chip>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <button type="button" className="fine-toggle" onClick={() => setFine((v) => !v)} aria-expanded={fine}>
-          <SlidersHorizontal size={20} />
-          <span className="t-h2 flex-1">Тонкая настройка вайба</span>
-          <motion.span animate={{ rotate: fine ? 180 : 0 }}>
+        <button type="button" className="fine-toggle" onClick={() => setMore((v) => !v)} aria-expanded={more}>
+          <span className="flex-1">
+            <span className="t-h2">Ещё фильтры</span>
+            <span className="t-small c-3 fine-toggle__sub">Эпоха, советское или зарубежное, точная настройка</span>
+          </span>
+          <motion.span animate={{ rotate: more ? 180 : 0 }}>
             <ChevronDown size={20} />
           </motion.span>
         </button>
         <AnimatePresence initial={false}>
-          {fine && (
+          {more && (
             <motion.div className="fine-panel" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
-              <div className="card fine-card">
-                {SCALES.map((s) => {
-                  const v = f.q.scales[s.key];
-                  return (
-                    <div key={s.key} className="fine-row">
+              <div className="fine-card">
+                <div className="row row--wrap">
+                  {ERAS.map((e) => (
+                    <Chip key={e.id} active={f.q.eras.includes(e.id)} color="#ffffff" onClick={() => f.toggleEra(e.id)}>
+                      {e.label}
+                    </Chip>
+                  ))}
+                </div>
+                <div className="row row--wrap">
+                  {ORIGINS.map((o) => (
+                    <Chip key={o.id} active={f.q.origins.includes(o.id)} color="#ffffff" onClick={() => f.toggleOrigin(o.id)}>
+                      {o.label}
+                    </Chip>
+                  ))}
+                </div>
+                <div className="card fine-sliders">
+                  {SCALES.map((s) => {
+                    const v = f.q.scales[s.key];
+                    return (
                       <Slider
-                        label={`${s.emoji} ${s.label}`}
+                        key={s.key}
+                        label={s.label}
                         hint={v === undefined ? 'неважно' : `${v} из 5`}
                         value={v ?? 0}
-                        color="var(--glow-movies)"
+                        color="var(--text)"
                         onChange={(nv) => f.setScale(s.key, nv)}
                       />
-                      {v !== undefined && <IconButton label={`Сбросить «${s.label}»`} icon={<X size={18} />} onClick={() => f.setScale(s.key, null)} />}
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </section>
 
-      <section className="section" id="results">
-        <SectionHeader
-          title={isEmptyQuery(f.q) ? 'Для начала — вот это' : 'Подходит лучше всего'}
-          subtitle={isEmptyQuery(f.q) ? 'Выбери настроение — и подборка перестроится' : 'Отсортировано по похожести вайба'}
-          action={
-            !isEmptyQuery(f.q) ? (
-              <Button variant="ghost" icon={<RotateCcw size={16} />} onClick={() => f.reset()}>
-                Сброс
-              </Button>
-            ) : undefined
-          }
-        />
-        {chips.length > 0 && (
-          <div className="row row--wrap active-chips">
-            {chips.map((c) => (
-              <Chip key={c.key} small active color="var(--glow-movies)" onRemove={c.remove}>
-                {c.label}
-              </Chip>
-            ))}
-          </div>
-        )}
-        {ranked.length === 0 ? (
-          <EmptyState emoji="🍿" title="Ничего не нашлось" hint="Попробуйте убрать пару фильтров" glow="movies" />
-        ) : (
-          <div className="movie-grid">
-            {ranked.slice(0, limit).map((r) => (
-              <MovieCardSmall key={r.movie.id} movie={r.movie} match={isEmptyQuery(f.q) ? undefined : r.match} wide />
-            ))}
-          </div>
-        )}
-        {limit < ranked.length && (
-          <Button variant="secondary" block className="mt-5" onClick={() => setLimit((l) => l + 18)}>
-            Показать ещё
-          </Button>
-        )}
-      </section>
+      <div className="action-bar glass">
+        <Button variant="secondary" className="action-bar__side" disabled={!count} onClick={() => f.reset()}>
+          {count ? `Сбросить · ${count}` : 'Фильтры'}
+        </Button>
+        <Button size="lg" className="flex-1" onClick={() => nav('/movies/results')}>
+          Показать фильмы
+        </Button>
+      </div>
     </Screen>
   );
 }

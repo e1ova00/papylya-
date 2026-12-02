@@ -1,3 +1,4 @@
+import { Icon3D } from '@/shared/ui/Icon3D';
 import { Check } from 'lucide-react';
 import { useState } from 'react';
 import { useAdultAllowed, useApp, useProfileData } from '@/store/app';
@@ -31,7 +32,7 @@ export function TopicPicker({ value, onChange }: { value: string[]; onChange: (v
           const on = value.includes(t.id);
           return (
             <Pressable key={t.id} className={`topic-tile ${on ? 'topic-tile--on' : ''}`} style={{ '--c': t.color } as Style} onClick={() => toggle(t.id, t.adult)} aria-pressed={on}>
-              <span className="topic-tile__emoji">{t.emoji}</span>
+              <Icon3D e={t.emoji} size={40} />
               <span className="topic-tile__title">{t.title}</span>
               <span className="topic-tile__count">{t.words.length} слов</span>
               {on && (

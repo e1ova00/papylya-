@@ -14,6 +14,9 @@ import { AUDIENCES, SCALES } from './types';
 import { MOVIE_TAGS } from './tags';
 import { rankMovies, type VibeQuery } from './ranking';
 import { MovieCardSmall } from './MovieCardSmall';
+import { Icon3D } from '@/shared/ui/Icon3D';
+
+const AUD_3D: Record<string, string> = { kids: '🎈', family: '🏡', partner: '💞', friends: '🍻', solo: '🛋️', parents: '☕' };
 
 export default function MovieDetail() {
   const { id = '' } = useParams();
@@ -68,31 +71,35 @@ export default function MovieDetail() {
         <div className="detail__rays" />
       </div>
       <div className="detail__top">
+        <IconButton
+          glass
+          active={fav}
+          label={fav ? 'Убрать из избранного' : 'В избранное'}
+          icon={<Heart size={22} fill={fav ? 'currentColor' : 'none'} />}
+          onClick={() => {
+            updateData((d) => ({ ...d, favMovies: toggleInList(d.favMovies, movie.id) }));
+            if (!fav) {
+              sfx.pop();
+              vibrate(15);
+            }
+          }}
+        />
+        <h1 className="detail__title balance">{movie.title}</h1>
         <IconButton glass label="Закрыть" icon={<X size={22} />} onClick={() => (window.history.length > 1 ? nav(-1) : nav('/movies'))} />
-        <div className="row">
-          <IconButton
-            glass
-            label="Поделиться"
-            icon={<Share2 size={20} />}
-            onClick={async () => {
-              const r = await shareText(`🎬 ${movie.title} (${movie.year})\n${movie.vibe}\n\nСоветует приложение «Папуля»`);
-              if (r === 'copied') showToast('Скопировано');
-            }}
-          />
-          <IconButton
-            glass
-            active={fav}
-            label={fav ? 'Убрать из избранного' : 'В избранное'}
-            icon={<Heart size={22} fill={fav ? 'currentColor' : 'none'} />}
-            onClick={() => {
-              updateData((d) => ({ ...d, favMovies: toggleInList(d.favMovies, movie.id) }));
-              if (!fav) {
-                sfx.pop();
-                vibrate(15);
-              }
-            }}
-          />
-        </div>
+      </div>
+      <div className="detail__stats">
+        <span>
+          <b>{movie.year}</b>год
+        </span>
+        <span>
+          <b>{formatDuration(movie.min).replace(' мин', 'м').replace(' ч', 'ч')}</b>длительность
+        </span>
+        <span>
+          <b>{movie.age}</b>возраст
+        </span>
+        <span>
+          <b>{movie.scales.funny}/5</b>смех
+        </span>
       </div>
 
       <motion.div className="detail__poster" initial={{ scale: 0.9, y: 16, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} transition={spring}>
@@ -101,14 +108,10 @@ export default function MovieDetail() {
 
       <div className="detail__body">
         <header className="detail__head">
-          <h1 className="t-display balance">{movie.title}</h1>
-          {movie.orig && <p className="t-small c-2">{movie.orig}</p>}
-          <div className="row row--wrap detail__meta">
-            <span className="badge">{movie.year}</span>
-            <span className="badge">{movie.country}</span>
-            <span className="badge">{formatDuration(movie.min)}</span>
-            <span className="badge">{movie.age}</span>
-          </div>
+          <p className="t-small c-2">
+            {movie.orig ? `${movie.orig} · ` : ''}
+            {movie.country} · {movie.genres.join(', ')}
+          </p>
         </header>
 
         <p className="detail__vibe pretty">{movie.vibe}</p>
@@ -127,7 +130,7 @@ export default function MovieDetail() {
               const v = movie.aud[a.key];
               return (
                 <div key={a.key} className={`aud-tile ${v >= 4 ? 'aud-tile--hot' : v <= 1 ? 'aud-tile--cold' : ''}`}>
-                  <span className="aud-tile__emoji">{a.emoji}</span>
+                  <Icon3D e={AUD_3D[a.key]} size={40} />
                   <span className="t-small">{a.label}</span>
                   <span className="aud-dots" aria-label={`${v} из 5`}>
                     {[1, 2, 3, 4, 5].map((i) => (
@@ -146,12 +149,7 @@ export default function MovieDetail() {
             <div className="row row--wrap">
               {movie.tags.map((t) => (
                 <span key={t} className="badge badge--lg">
-                  #{MOVIE_TAGS[t] ?? t}
-                </span>
-              ))}
-              {movie.genres.map((g) => (
-                <span key={g} className="badge badge--lg">
-                  {g}
+                  {MOVIE_TAGS[t] ?? t}
                 </span>
               ))}
             </div>
@@ -167,6 +165,18 @@ export default function MovieDetail() {
           </div>
         </section>
 
+        <Button
+          variant="secondary"
+          block
+          className="mt-5"
+          icon={<Share2 size={18} />}
+          onClick={async () => {
+            const r = await shareText(`🎬 ${movie.title} (${movie.year})\n${movie.vibe}\n\nСоветует приложение «Папуля»`);
+            if (r === 'copied') showToast('Скопировано');
+          }}
+        >
+          Поделиться
+        </Button>
         <a className="detail__link" href={searchUrl} target="_blank" rel="noreferrer noopener">
           <Label>Где посмотреть</Label>
           <span className="row t-small">
@@ -176,9 +186,10 @@ export default function MovieDetail() {
       </div>
 
       <div className="float-panel glass">
+        <span className="float-panel__info">{formatDuration(movie.min)}</span>
         <Button
           size="lg"
-          block
+          className="flex-1"
           variant={watched ? 'success' : 'primary'}
           icon={<Check size={20} />}
           onClick={() => {
@@ -190,7 +201,7 @@ export default function MovieDetail() {
             }
           }}
         >
-          {watched ? 'Уже смотрели' : 'Отметить «смотрели»'}
+          {watched ? 'Уже смотрели' : 'Смотрели'}
         </Button>
       </div>
     </motion.main>

@@ -9,6 +9,7 @@ import { GiftScreen } from '@/features/onboarding/GiftScreen';
 const HomeScreen = lazy(() => import('@/features/home/HomeScreen').then((m) => ({ default: m.HomeScreen })));
 const Onboarding = lazy(() => import('@/features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })));
 const MoviesScreen = lazy(() => import('@/features/movies/MoviesScreen'));
+const MovieResults = lazy(() => import('@/features/movies/MovieResults'));
 const MovieDetail = lazy(() => import('@/features/movies/MovieDetail'));
 const MovieList = lazy(() => import('@/features/movies/MovieList'));
 const Together = lazy(() => import('@/features/movies/Together'));
@@ -49,6 +50,7 @@ function AppRoutes() {
           <Routes location={loc} key={loc.pathname}>
             <Route path="/" element={<HomeScreen />} />
             <Route path="/movies" element={<MoviesScreen />} />
+            <Route path="/movies/results" element={<MovieResults />} />
             <Route path="/movies/m/:id" element={<MovieDetail />} />
             <Route path="/movies/list/:kind" element={<MovieList />} />
             <Route path="/movies/together" element={<Together />} />
