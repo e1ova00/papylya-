@@ -15,6 +15,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'audio/*.mp3'],
       manifest: {
         name: 'Папуля — вечер в компании',
@@ -37,6 +38,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,woff2,mp3,json,webp}', 'icons/*.png', 'apple-touch-icon.png'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: 'index.html',
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/(ru|en)\.wikipedia\.org\/api\/rest_v1\/.*/i,
