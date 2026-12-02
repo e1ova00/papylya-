@@ -58,6 +58,7 @@ export default function MoreScreen() {
           </motion.div>
         ))}
       </motion.div>
+      <p className="t-small c-3 center mt-5">Версия 2 · новый дизайн</p>
     </Screen>
   );
 }
