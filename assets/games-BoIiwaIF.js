@@ -1,0 +1,1 @@
+import{x as s,a3 as o,a4 as c,a5 as t}from"./index-CylK1Xrk.js";const m=s()(o(a=>({records:[],addRecord:e=>a(r=>({records:[e,...r.records].slice(0,300)})),clear:()=>a({records:[]})}),{name:"papulya-games",version:1,storage:c(()=>t)}));export{m as u};
